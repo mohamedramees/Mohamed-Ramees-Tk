@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCVModal }) => {
                 {candidateData.name}
               </span>
               <span className="text-[11px] text-slate-400 -mt-0.5 hidden xs:inline">
-                Sales • Marketing • Business Development
+                {candidateData.title}
               </span>
             </div>
           </a>

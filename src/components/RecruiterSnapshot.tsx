@@ -20,8 +20,8 @@ export const RecruiterSnapshot: React.FC<RecruiterSnapshotProps> = ({ onOpenCVMo
     {
       icon: Clock,
       label: 'Total Experience',
-      value: '11+ Years',
-      subtext: 'Sales, Ops & BD since 2014',
+      value: '12+ Years',
+      subtext: 'Sales, BD & Retail Operations since 2014',
       badgeColor: 'bg-blue-50 text-blue-700 border-blue-200',
     },
     {
@@ -33,7 +33,7 @@ export const RecruiterSnapshot: React.FC<RecruiterSnapshotProps> = ({ onOpenCVMo
     },
     {
       icon: Briefcase,
-      label: 'Current Position',
+      label: 'Recent Position',
       value: 'Relationship Manager',
       subtext: 'Maruti Suzuki (Automotive)',
       badgeColor: 'bg-slate-50 text-slate-700 border-slate-200',
@@ -42,7 +42,7 @@ export const RecruiterSnapshot: React.FC<RecruiterSnapshotProps> = ({ onOpenCVMo
       icon: Car,
       label: 'Driving Credential',
       value: 'Valid Indian License',
-      subtext: 'Ready to convert to Omani license',
+      subtext: 'Willing to obtain Omani license on arrival',
       badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
     },
   ];

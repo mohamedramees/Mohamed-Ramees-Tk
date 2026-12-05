@@ -1,32 +1,28 @@
 import React from 'react';
 import { 
   CheckCircle2, 
-  MapPin, 
   Phone, 
-  MessageCircle, 
-  Car, 
-  Globe2, 
-  Briefcase 
+  MessageCircle 
 } from 'lucide-react';
 import { candidateData } from '../data/portfolioData';
 
 export const OmanGccSection: React.FC = () => {
   const points = [
     {
-      title: 'Available for immediate relocation to Oman',
-      desc: 'Ready for quick deployment and on-ground commercial engagement across the Sultanate.'
+      title: 'Available for Immediate Relocation to Oman',
+      desc: candidateData.omanDetails.availability
     },
     {
-      title: 'Valid Indian Light Vehicle Driving License',
-      desc: 'Active driver ready for mobile sales, client visits, and field commercial coverage.'
+      title: 'Valid Indian Driving License (Light Vehicle)',
+      desc: candidateData.additionalInformation[0]
     },
     {
-      title: 'Willing to obtain Omani light and heavy vehicle license upon arrival',
-      desc: 'Committed to acquiring local driver credentials for expanded operational mobility.'
+      title: 'Open Roles Across Oman',
+      desc: candidateData.additionalInformation[1]
     },
     {
-      title: 'Broad Commercial & Business Development Positioning',
-      desc: 'Open to Sales, Sales Executive, BD, Relationship Management, Field Sales, Retail Sales & Customer-Facing roles.'
+      title: 'Live Website & AI-Assisted Coding',
+      desc: candidateData.additionalInformation[2]
     }
   ];
 
@@ -43,14 +39,14 @@ export const OmanGccSection: React.FC = () => {
             {/* Header Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#25D366]/15 border border-[#25D366]/30 text-[#25D366] text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse" />
-              <span>Sultanate of Oman & GCC</span>
+              <span>Sultanate of Oman & Additional Information</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
               Open to Opportunities in Oman
             </h2>
             <p className="text-sm sm:text-base text-slate-300 max-w-2xl mb-6">
-              Open to suitable Sales, Marketing and Business Development opportunities across Oman.
+              {candidateData.omanDetails.openRoles}.
             </p>
 
             {/* 4 Points Grid */}
@@ -78,7 +74,7 @@ export const OmanGccSection: React.FC = () => {
             {/* Direct Connect Action Bar */}
             <div className="pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
               <span className="text-xs sm:text-sm text-slate-300">
-                Recruiters and hiring managers in Oman: connect directly for immediate interview scheduling.
+                Available for immediate relocation to Oman. Connect directly by WhatsApp or phone.
               </span>
 
               <div className="flex items-center gap-3">

@@ -6,7 +6,8 @@ import {
   Download, 
   Copy, 
   Check, 
-  Globe2 
+  Linkedin,
+  MapPin
 } from 'lucide-react';
 import { candidateData } from '../data/portfolioData';
 
@@ -44,10 +45,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenCVModal })
           Get in Touch
         </h2>
         <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-          Available for commercial, sales, and business development opportunities in Oman, the GCC, and India.
+          {candidateData.availabilityStatus}. Open to Sales Executive, Digital Marketing and Business Development roles across Oman.
         </p>
 
-        {/* 4 Direct Action Buttons Grid */}
+        {/* Direct Action Buttons Grid */}
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 max-w-2xl mx-auto text-left">
           
           {/* 1. WhatsApp Button */}
@@ -138,7 +139,33 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenCVModal })
             </button>
           </a>
 
-          {/* 4. Download CV Button */}
+          {/* 4. LinkedIn Button */}
+          <a
+            href={candidateData.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            id="contact-linkedin-btn"
+            className="p-4 sm:p-5 rounded-xl bg-[#111b21] hover:bg-[#16232b] border border-white/[0.12] hover:border-[#25D366]/40 text-white transition-all flex items-center justify-between group active:scale-98"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-10 h-10 rounded-lg bg-white/[0.05] text-[#25D366] flex items-center justify-center shrink-0">
+                <Linkedin className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <span className="block text-xs font-medium text-slate-400">
+                  LinkedIn Profile
+                </span>
+                <span className="block text-sm sm:text-base font-bold text-white group-hover:text-[#25D366] transition-colors truncate">
+                  {candidateData.name}
+                </span>
+              </div>
+            </div>
+            <span className="text-xs font-semibold text-[#25D366] bg-[#25D366]/10 px-2.5 py-1 rounded-md shrink-0">
+              View
+            </span>
+          </a>
+
+          {/* 5. Download CV Button */}
           <button
             onClick={onOpenCVModal}
             id="contact-download-cv-btn"
@@ -150,7 +177,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenCVModal })
               </div>
               <div>
                 <span className="block text-xs font-medium text-slate-400">
-                  Recruiter Document
+                  Curriculum Vitae
                 </span>
                 <span className="block text-base font-bold text-white group-hover:text-[#25D366] transition-colors">
                   Download CV
@@ -161,6 +188,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenCVModal })
               PDF
             </span>
           </button>
+
+          {/* 6. Availability & Location Card */}
+          <div className="p-4 sm:p-5 rounded-xl bg-[#111b21] border border-white/[0.12] text-white flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-lg bg-white/[0.05] text-[#25D366] flex items-center justify-center shrink-0">
+              <MapPin className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="block text-xs font-medium text-slate-400">
+                Availability & Location
+              </span>
+              <span className="block text-xs sm:text-sm font-bold text-white leading-snug">
+                {candidateData.availabilityStatus}
+              </span>
+            </div>
+          </div>
 
         </div>
 

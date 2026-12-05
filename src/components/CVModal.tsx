@@ -3,14 +3,7 @@ import {
   X, 
   Printer, 
   Download, 
-  FileText, 
-  Phone, 
-  Mail, 
-  MapPin, 
-  CheckCircle2, 
-  Building2, 
-  Calendar,
-  Car
+  FileText
 } from 'lucide-react';
 import { candidateData } from '../data/portfolioData';
 
@@ -29,14 +22,12 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
   };
 
   const handleDownloadTextCV = () => {
-    // Generates a clean text / markdown representation of the verified CV for instant download
     const cvContent = `MOHAMED RAMEES TK
-Sales, Marketing & Business Development Professional
+${candidateData.title}
 Phone: ${candidateData.phone}
 Email: ${candidateData.email}
+LinkedIn: ${candidateData.linkedinUrl}
 Availability: ${candidateData.availabilityStatus}
-Driving License: ${candidateData.drivingLicense}
-Languages: English, Malayalam, Tamil
 
 ==================================================
 PROFESSIONAL SUMMARY
@@ -44,34 +35,27 @@ PROFESSIONAL SUMMARY
 ${candidateData.summary}
 
 ==================================================
-CORE SKILLS & COMPETENCIES
+KEY SKILLS
 ==================================================
-${candidateData.skills.map(s => `• ${s.title}: ${s.description}`).join('\n')}
+${candidateData.skillGroups.map(g => `${g.groupTitle}: ${g.items.join(' • ')}`).join('\n')}
 
 ==================================================
 PROFESSIONAL EXPERIENCE
 ==================================================
 ${candidateData.experiences.map(exp => `
-${exp.role.toUpperCase()}
-Company: ${exp.company} | Location: ${exp.location}
-Period: ${exp.period}
-Responsibilities:
-${exp.responsibilities.map(r => `  - ${r}`).join('\n')}
+${exp.role.toUpperCase()} — ${exp.company}, ${exp.location} (${exp.period})
+${exp.responsibilities.map(r => `  • ${r}`).join('\n')}
 `).join('\n')}
 
 ==================================================
-EDUCATION & CREDENTIALS
+EDUCATION
 ==================================================
-• BBA (Bachelor of Business Administration) — Bharathiar University, Coimbatore
-• Mobile App Development (Flutter) — Brototype, Calicut
+${candidateData.education.map(edu => `• ${edu.degree} — ${edu.institution}, ${edu.location}`).join('\n')}
 
 ==================================================
-OMAN / GCC READINESS
+ADDITIONAL INFORMATION
 ==================================================
-• ${candidateData.omanDetails.availability}
-• ${candidateData.omanDetails.drivingLicense}
-• ${candidateData.omanDetails.futureLicense}
-• ${candidateData.omanDetails.openRoles}
+${candidateData.additionalInformation.map(info => `• ${info}`).join('\n')}
 `;
 
     const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
@@ -101,7 +85,7 @@ OMAN / GCC READINESS
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-white leading-tight">
-                Curriculum Vitae — Mohamed Ramees TK
+                Curriculum Vitae — {candidateData.name}
               </h2>
               <span className="text-xs text-slate-400">
                 Official Recruiter Document Preview
@@ -172,7 +156,17 @@ OMAN / GCC READINESS
               <div className="text-xs space-y-1 text-slate-600 sm:text-right">
                 <p><strong>Phone:</strong> {candidateData.phone}</p>
                 <p><strong>Email:</strong> {candidateData.email}</p>
-                <p><strong>Driving:</strong> {candidateData.drivingLicense}</p>
+                <p>
+                  <strong>LinkedIn:</strong>{' '}
+                  <a
+                    href={candidateData.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sky-700 underline"
+                  >
+                    Profile Link
+                  </a>
+                </p>
                 <p><strong>Languages:</strong> English, Malayalam, Tamil</p>
               </div>
             </div>
@@ -188,23 +182,27 @@ OMAN / GCC READINESS
             </p>
           </div>
 
-          {/* Oman / GCC Availability & Mobility */}
-          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">
-              Oman & GCC Readiness
+          {/* Key Skills */}
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1 mb-3">
+              Key Skills
             </h2>
-            <ul className="text-xs text-slate-700 space-y-1">
-              <li>• <strong>Availability:</strong> {candidateData.omanDetails.availability}</li>
-              <li>• <strong>Driving License:</strong> {candidateData.omanDetails.drivingLicense} ({candidateData.omanDetails.futureLicense})</li>
-              <li>• <strong>Target Roles:</strong> {candidateData.omanDetails.openRoles}</li>
-              <li>• <strong>Prior GCC Experience:</strong> Business Development Head at DTBS Oman (Muscat)</li>
-            </ul>
+            <div className="space-y-2 text-xs text-slate-700">
+              {candidateData.skillGroups.map((group, idx) => (
+                <div key={idx} className="flex items-start gap-1.5">
+                  <span className="text-sky-700 font-bold">•</span>
+                  <span>
+                    <strong>{group.groupTitle}:</strong> {group.items.join(' • ')}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Professional Experience */}
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1 mb-4">
-              Professional Experience (11+ Years)
+              Professional Experience (12+ Years)
             </h2>
 
             <div className="space-y-6">
@@ -236,51 +234,36 @@ OMAN / GCC READINESS
             </div>
           </div>
 
-          {/* Key Skills */}
+          {/* Education */}
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1 mb-3">
-              Core Skills & Capabilities
+              Education
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-              {candidateData.skills.map((s, idx) => (
-                <div key={idx} className="flex items-start gap-1.5">
-                  <span className="text-sky-700 font-bold">•</span>
-                  <span><strong>{s.title}:</strong> {s.description}</span>
+            <div className="space-y-2 text-xs text-slate-700">
+              {candidateData.education.map((edu, idx) => (
+                <div key={idx}>
+                  <p className="font-bold text-slate-900">{edu.degree}</p>
+                  <p className="text-slate-600">{edu.institution}, {edu.location}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Education */}
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1 mb-3">
-              Education & Technical Training
+          {/* Additional Information */}
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">
+              Additional Information
             </h2>
-            <div className="space-y-2 text-xs text-slate-700">
-              <div>
-                <p className="font-bold text-slate-900">BBA (Bachelor of Business Administration)</p>
-                <p className="text-slate-600">Bharathiar University, Coimbatore, India</p>
-              </div>
-              <div>
-                <p className="font-bold text-slate-900">Mobile App Development (Flutter)</p>
-                <p className="text-slate-600">Brototype, Calicut, India</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Languages */}
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1 mb-2">
-              Languages
-            </h2>
-            <p className="text-xs text-slate-700">
-              English, Malayalam, Tamil
-            </p>
+            <ul className="text-xs text-slate-700 space-y-1">
+              {candidateData.additionalInformation.map((info, idx) => (
+                <li key={idx}>• {info}</li>
+              ))}
+            </ul>
           </div>
 
           {/* Document Footer */}
           <div className="pt-4 border-t border-slate-200 text-[11px] text-slate-400 flex items-center justify-between">
-            <span>Portfolio & Curriculum Vitae — Mohamed Ramees TK</span>
+            <span>Portfolio & Curriculum Vitae — {candidateData.name}</span>
             <span>Verified single source of truth from CV</span>
           </div>
         </div>
@@ -288,7 +271,7 @@ OMAN / GCC READINESS
         {/* Modal Bottom Close Bar */}
         <div className="no-print p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
           <span className="text-xs text-slate-500">
-            For direct inquiries: +91 7736690830
+            For direct inquiries: {candidateData.phone}
           </span>
           <button
             onClick={onClose}

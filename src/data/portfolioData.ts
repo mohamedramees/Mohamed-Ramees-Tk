@@ -31,202 +31,237 @@ export interface HighlightItem {
 export interface SkillItem {
   title: string;
   description: string;
-  category: 'Commercial & BD' | 'Operations & Field' | 'Client & Relationship' | 'Mobility & Licenses';
+  category: 'Commercial & BD' | 'Operations & Field' | 'Technical & AI' | 'Mobility & Languages';
+}
+
+export interface SkillGroup {
+  groupTitle: string;
+  items: string[];
 }
 
 export const candidateData = {
   name: 'Mohamed Ramees TK',
-  title: 'Sales • Marketing • Business Development',
-  shortTitle: 'Sales, Marketing & BD Professional',
+  title: 'Sales Executive | Retail & EdTech Sales | Business Development',
+  shortTitle: 'Sales Executive | Retail & EdTech Sales | Business Development',
   phone: '+91 7736690830',
   phoneClean: '+917736690830',
   email: 'rameezsamadthonikadavath@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/mohamed-ramees-tk-5a5281298?utm_source=share_via&utm_content=profile&utm_medium=member_android',
   whatsappUrl: 'https://wa.me/917736690830?text=Hello%20Mohamed%20Ramees%20TK%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity%20in%20Oman.',
-  locationBadge: 'Muscat / GCC & India',
-  availabilityStatus: 'Open to Sales & Business Development Opportunities in Oman',
+  locationBadge: 'Available for immediate relocation to Oman',
+  availabilityStatus: 'Available for immediate relocation to Oman | Valid Indian Driving License',
   relocationStatus: 'Available for immediate relocation to Oman',
-  drivingLicense: 'Valid Indian Light Vehicle Driving License',
-  futureLicense: 'Willing to obtain Omani light and heavy vehicle license upon arrival',
-  
+  drivingLicense: 'Valid Indian driving license (light vehicle)',
+  futureLicense: 'Willing to travel for customer visits and to obtain an Omani license on arrival',
+
   photoUrl: '/profile.jpg',
   cvPdfUrl: '/Mohamed_Ramees_TK_CV.pdf',
 
-  heroDescription: '11+ years of experience across sales, business development, retail, automotive and technology.',
+  heroDescription:
+    'Customer-focused Sales Executive with 12+ years of experience in sales, business development and retail operations across the automotive, retail and EdTech sectors.',
 
   careerSnapshot: [
     {
-      metric: '11+ Years',
-      label: 'Professional Experience',
-      sub: 'Sales, business development & commercial operations'
+      metric: '12+ Years',
+      label: 'Sales, Business Development & Retail Operations',
+      sub: 'Automotive, retail and EdTech sectors'
     },
     {
-      metric: 'Sales',
-      label: 'Customer & Field Sales',
-      sub: 'Relationship management, client visits & account growth'
+      metric: 'Sales & BD',
+      label: 'Retail, EdTech & Field Sales',
+      sub: 'Customer visits, lead follow-up & converting enquiries into sales'
     },
     {
-      metric: 'Business Development',
-      label: 'Partnerships & Growth',
-      sub: 'Market expansion, client acquisition & strategic outreach'
+      metric: 'Tech & AI',
+      label: 'Flutter, Dart, Python, C & AI Tools',
+      sub: 'ChatGPT, Claude, Gemini, Google AI Studio & AI-assisted coding'
     },
     {
       metric: 'Oman / GCC',
-      label: 'Business Development Exposure',
-      sub: 'Muscat market experience as BD Head at DTBS Oman'
+      label: 'Muscat Business Development Exposure',
+      sub: 'Available for immediate relocation to Oman'
     }
   ],
 
-  sectorTags: 'Automotive • Retail • Technology',
+  sectorTags: 'Automotive • Retail • EdTech',
+
+  skillGroups: [
+    {
+      groupTitle: 'Sales & Business Development',
+      items: [
+        'Sales & Business Development',
+        'EdTech Sales',
+        'Customer Visits & Needs Assessment',
+        'Product Explanation',
+        'Lead Generation & Follow-up',
+        'Converting Enquiries into Sales',
+        'Digital Marketing',
+        'Customer Relationship Management',
+      ],
+    },
+    {
+      groupTitle: 'Technical',
+      items: [
+        'Flutter',
+        'Dart',
+        'Python',
+        'C',
+        'VS Code',
+        'AI-Assisted (Vibe) Coding',
+        'Website Development',
+      ],
+    },
+    {
+      groupTitle: 'AI Tools',
+      items: [
+        'ChatGPT',
+        'Claude',
+        'Gemini',
+        'Google AI Studio',
+        'AI for Sales & Customer Communication',
+        'Willing to Travel',
+      ],
+    },
+    {
+      groupTitle: 'Retail & Operations',
+      items: [
+        'Retail Store Operations',
+        'Inventory, Sales Tracking & Cash Handling',
+      ],
+    },
+    {
+      groupTitle: 'Languages',
+      items: [
+        'English',
+        'Malayalam',
+        'Tamil',
+      ],
+    },
+  ] as SkillGroup[],
 
   coreSkills: [
     'Sales & Business Development',
-    'Field Sales & Client Visits',
-    'Marketing & Lead Generation',
+    'EdTech Sales',
+    'Customer Visits & Needs Assessment',
+    'Product Explanation',
+    'Lead Generation & Follow-up',
+    'Converting Enquiries into Sales',
+    'Digital Marketing',
     'Customer Relationship Management',
-    'Retail & Store Operations',
-    'Team Coordination',
-    'After-Sales Service',
-    'Inventory & Cash Handling',
-    'Sales Strategy',
-    'Market Research',
-    'Partnership Development'
+    'Flutter, Dart, Python, C',
+    'VS Code & AI-Assisted (Vibe) Coding',
+    'Website Development',
+    'ChatGPT, Claude, Gemini, Google AI Studio',
+    'AI for Sales & Customer Communication',
+    'Willing to Travel',
+    'Retail Store Operations',
+    'Inventory, Sales Tracking & Cash Handling',
   ],
 
   summary:
-    'Results-driven Sales, Marketing, and Business Development professional with 11+ years of progressive commercial experience across India and the GCC. Proven background spanning corporate automotive relationship management, international GCC business expansion, retail business ownership, operational management, and mobile application development. Recognized for strong field sales execution, cross-functional team coordination, strategic client relationship management, and hands-on operational leadership.',
-
-  // About highlight points
-  aboutPoints: [
-    { title: '11+ Years Experience', description: 'Extensive track record across sales, business development, retail ownership, and operational leadership.' },
-    { title: 'Oman & GCC Exposure', description: 'Direct strategic business development leadership based in Muscat, navigating regional commercial partnerships.' },
-    { title: 'Automotive & Retail Focus', description: 'Deep operational immersion from managing Maruti Suzuki dealership accounts to running independent retail enterprises.' },
-    { title: 'Relationship & Field Sales', description: 'Proven capability in direct client engagement, on-site field visits, after-sales coordination, and account retention.' },
-    { title: 'Team Leadership', description: 'Experienced in motivating sales representatives, scheduling daily shifts, and steering cross-functional initiatives.' },
-    { title: 'Tech-Enabled Execution', description: 'Hands-on background in mobile app development (Flutter) and digital lead generation workflows.' },
-  ],
+    'Customer-focused Sales Executive with 12+ years of experience in sales, business development and retail operations across the automotive, retail and EdTech sectors, including EdTech sales of technology training programs. Technically skilled in Flutter, Dart, Python and C, with hands-on AI-assisted (vibe) coding experience and a live website built and running. Passionate about digital marketing and comfortable using AI tools for sales and customer communication. Skilled at visiting businesses, understanding customer needs, explaining product features, following up sales leads and converting enquiries into sales. Experienced with AI tools including ChatGPT, Claude, Gemini and Google AI Studio, and VS Code for coding. Willing to travel for customer visits.',
 
   // Career highlights
   careerHighlights: [
     {
       id: 'hl-1',
-      title: '11+ Years Experience',
-      subtitle: 'Comprehensive career spanning sales, marketing, store ownership, and operational oversight since 2014.',
+      title: '12+ Years Experience',
+      subtitle: 'Experience in sales, business development and retail operations across automotive, retail and EdTech sectors.',
       category: 'Experience',
     },
     {
       id: 'hl-2',
       title: 'Sales & Business Development',
-      subtitle: 'Spearheading strategic outreach, lead generation, partner acquisition, and top-line commercial growth.',
+      subtitle: 'Visiting businesses, understanding customer needs, explaining product features, and converting enquiries into sales.',
       category: 'Core Competency',
     },
     {
       id: 'hl-3',
-      title: 'Team Leadership Experience',
-      subtitle: 'Directed and mentored cross-functional teams, retail store staff, and field sales personnel to achieve targets.',
-      category: 'Leadership',
+      title: 'EdTech & Digital Marketing',
+      subtitle: 'EdTech sales of technology training programs, lead generation, outreach initiatives, and digital marketing.',
+      category: 'Sales & Marketing',
     },
     {
       id: 'hl-4',
       title: 'Oman / GCC Exposure',
-      subtitle: 'Directed business development initiatives across Muscat, cultivating regional partnerships and stakeholder ties.',
+      subtitle: 'Led business development initiatives as Business Development Head at DTBS Oman in Muscat.',
       category: 'Regional Expertise',
     },
     {
       id: 'hl-5',
-      title: 'Automotive & Retail Experience',
-      subtitle: 'Hands-on experience in automotive relationship management at Maruti Suzuki and independent fashion retail ownership.',
+      title: 'Automotive & Retail Operations',
+      subtitle: 'Relationship Manager at Maruti Suzuki and Retail Business Owner at Ayra Fashion.',
       category: 'Industry Sectors',
     },
     {
       id: 'hl-6',
-      title: 'Customer Relationship Management',
-      subtitle: 'Managing key accounts, advising on product selection, conducting consistent follow-ups, and retaining loyalty.',
-      category: 'Client Success',
-    },
-    {
-      id: 'hl-7',
-      title: 'Field Sales & Client Visits',
-      subtitle: 'Active on-ground field visits, face-to-face negotiations, supplier management, and localized territory development.',
-      category: 'Field Execution',
-    },
-    {
-      id: 'hl-8',
-      title: 'Flutter / Mobile App Development',
-      subtitle: 'Cross-platform app development background alongside commercial roles, bridging technical and business requirements.',
+      title: 'Technical & AI-Assisted Coding',
+      subtitle: 'Flutter, Dart, Python, C, VS Code, AI-assisted (vibe) coding, and a live website built and running.',
       category: 'Technology',
     },
     {
-      id: 'hl-9',
-      title: 'Valid Indian Light Vehicle License',
-      subtitle: 'Active clean license with extensive field driving experience; ready to convert to Omani license immediately.',
+      id: 'hl-7',
+      title: 'AI Tools for Sales & Communication',
+      subtitle: 'Experienced with ChatGPT, Claude, Gemini, and Google AI Studio for sales and customer communication.',
+      category: 'AI Tools',
+    },
+    {
+      id: 'hl-8',
+      title: 'Valid Indian Driving License',
+      subtitle: 'Valid Indian driving license (light vehicle), willing to travel for customer visits and obtain an Omani license on arrival.',
       category: 'Mobility',
     },
-  ],
+  ] as HighlightItem[],
 
-  // Skills
+  // Skills list for structured display & CV generation
   skills: [
     {
       title: 'Sales & Business Development',
-      description: 'End-to-end commercial development, regional market penetration, partnership pipeline management, and client acquisition.',
+      description: 'EdTech Sales, Customer Visits & Needs Assessment, Product Explanation',
       category: 'Commercial & BD',
     },
     {
-      title: 'Field Sales & Client Visits',
-      description: 'Conducting in-person client visits, territory coverage, field product presentations, and relationship building.',
+      title: 'Lead Generation & Follow-up',
+      description: 'Converting Enquiries into Sales, Digital Marketing, Customer Relationship Management',
       category: 'Commercial & BD',
     },
     {
-      title: 'Marketing & Lead Generation',
-      description: 'Customer inquiries handling, strategic outreach campaigns, inquiry follow-ups, and market opportunity research.',
-      category: 'Commercial & BD',
+      title: 'Technical',
+      description: 'Flutter, Dart, Python, C, VS Code, AI-Assisted (Vibe) Coding, Website Development',
+      category: 'Technical & AI',
     },
     {
-      title: 'Retail & Store Operations',
-      description: 'Day-to-day store management, merchandising, supplier negotiations, local delivery logistics, and workflow scheduling.',
+      title: 'AI Tools',
+      description: 'ChatGPT, Claude, Gemini, Google AI Studio, AI for Sales & Customer Communication, Willing to Travel',
+      category: 'Technical & AI',
+    },
+    {
+      title: 'Retail Store Operations',
+      description: 'Inventory, Sales Tracking & Cash Handling',
       category: 'Operations & Field',
     },
     {
-      title: 'Inventory & Cash Handling',
-      description: 'Stock tracking, supplier invoice reconciliation, daily cash settlements, financial record maintenance, and loss prevention.',
-      category: 'Operations & Field',
-    },
-    {
-      title: 'Team Coordination',
-      description: 'Supervising sales teams, cross-functional collaboration, staff motivation, setting clear sales targets, and scheduling.',
-      category: 'Operations & Field',
-    },
-    {
-      title: 'Customer Relationship Management',
-      description: 'Comprehensive client advisory, needs assessment, expectation management, and long-term stakeholder retention.',
-      category: 'Client & Relationship',
-    },
-    {
-      title: 'After-Sales Service',
-      description: 'Service coordination, post-purchase communication, maintaining stringent company service standards, and issue resolution.',
-      category: 'Client & Relationship',
-    },
-    {
-      title: 'Valid Indian Driving License — Light Vehicle',
-      description: 'Extensive driving experience for stock transport, business errands, field visits, and localized commercial travel.',
-      category: 'Mobility & Licenses',
+      title: 'Languages',
+      description: 'English, Malayalam, Tamil',
+      category: 'Mobility & Languages',
     },
   ] as SkillItem[],
 
-  // Professional Experience strictly from CV
+  // Professional Experience strictly from New CV
   experiences: [
     {
       id: 'maruti-suzuki',
       role: 'Relationship Manager',
       company: 'Maruti Suzuki',
       location: 'India',
-      period: 'Jun 2025 – Present',
-      isCurrent: true,
+      period: 'Jun 2025 – Aug 2026',
+      isCurrent: false,
       highlightBadge: 'Automotive Sector',
       responsibilities: [
-        'Manage customer relationships, sales coordination, and after-sales service support',
-        'Guide clients through product selection, follow-ups, and service communication',
-        'Conduct field visits and client meetings',
-        'Ensure customer satisfaction and maintain company service standards',
+        'Visit customers and conduct client meetings to understand their needs and explain product features',
+        'Follow up on sales leads and enquiries and help convert them into sales',
+        'Manage customer relationships, sales coordination and after-sales service support',
+        'Maintain customer satisfaction and company service standards through timely, reliable follow-up',
       ],
     },
     {
@@ -236,27 +271,26 @@ export const candidateData = {
       location: 'Muscat, Oman',
       period: 'Dec 2024 – Apr 2025',
       isCurrent: false,
-      highlightBadge: 'GCC / Muscat Leadership',
+      highlightBadge: 'Muscat / GCC',
       responsibilities: [
-        'Led strategic business development initiatives across Muscat and GCC regions',
-        'Identified and pursued new partnership opportunities',
-        'Oversaw and guided a cross-functional team',
-        'Conducted market research and competitive analysis',
-        'Built and maintained relationships with key stakeholders, clients and regional partners',
+        'Led business development initiatives to expand market presence across Muscat and the GCC region',
+        'Identified and pursued new partnership opportunities, resulting in a measurable increase in client acquisitions and revenue',
+        'Guided a cross-functional team to align marketing, sales and client engagement strategies with business goals',
+        'Conducted market research and competitive analysis; built strong relationships with key clients and partners',
       ],
     },
     {
       id: 'brototype',
       role: 'Business Development Executive & App Developer',
-      company: 'Brototype',
+      company: 'Brototype (EdTech)',
       location: 'Calicut, India',
       period: 'Oct 2023 – Dec 2024',
       isCurrent: false,
-      highlightBadge: 'Technology & BD',
+      highlightBadge: 'EdTech & Development',
       responsibilities: [
-        'Generated leads and managed customer inquiries and follow-ups',
-        'Supported marketing and outreach initiatives',
-        'Developed cross-platform mobile applications using Flutter with internal teams',
+        'EdTech sales: generated leads, handled customer enquiries and followed up to convert enquiries into sales',
+        'Supported marketing and outreach initiatives alongside core business development duties',
+        'Developed cross-platform mobile apps using Flutter with internal teams, building solid technology knowledge',
       ],
     },
     {
@@ -266,13 +300,11 @@ export const candidateData = {
       location: 'Valanchery, India',
       period: 'Apr 2021 – Apr 2023',
       isCurrent: false,
-      highlightBadge: 'Retail Enterprise Owner',
+      highlightBadge: 'Retail Operations',
       responsibilities: [
-        'Managed daily store operations',
-        'Managed customer service and staff supervision',
-        'Oversaw inventory control, sales tracking and marketing activities',
-        'Coordinated suppliers and local deliveries',
-        'Handled driving for stock transport and business errands',
+        'Managed daily store operations, customer service and staff supervision',
+        'Oversaw inventory control, sales tracking and marketing, with first-hand knowledge of retail store workflows',
+        'Handled supplier coordination and local deliveries, including driving for stock transport',
       ],
     },
     {
@@ -282,64 +314,60 @@ export const candidateData = {
       location: 'Valanchery, India',
       period: 'Feb 2014 – Mar 2021',
       isCurrent: false,
-      highlightBadge: 'Operations & Commercial',
+      highlightBadge: 'Operations & Sales',
       responsibilities: [
-        'Directed sales strategies and set targets',
-        'Motivated and supervised the sales team',
-        'Supervised daily operations and scheduling',
-        'Managed customer support',
-        'Managed financial records, cash handling and inventory',
-        'Coordinated local transport and delivery operations',
+        'Directed sales strategies, set targets and motivated the sales team to exceed expectations',
+        'Supervised daily operations, scheduling and customer support',
+        'Managed financial records, cash handling, inventory and local goods delivery',
       ],
     },
   ] as Experience[],
 
-  // Education
+  // Education strictly from New CV
   education: [
     {
-      degree: 'BBA (Bachelor of Business Administration)',
+      degree: 'BBA',
       institution: 'Bharathiar University',
-      location: 'Coimbatore, India',
-      note: 'Comprehensive foundation in business management, organizational behavior, marketing principles, and commercial strategy.',
+      location: 'Coimbatore',
     },
     {
       degree: 'Mobile App Development (Flutter)',
       institution: 'Brototype',
-      location: 'Calicut, India',
-      note: 'Hands-on engineering in cross-platform mobile application architecture, state handling, and digital product delivery.',
+      location: 'Calicut',
     },
   ] as EducationItem[],
 
-  // Languages
+  // Languages strictly from New CV
   languages: [
     {
       name: 'English',
-      context: 'Corporate communication, executive correspondence, contract negotiations, and regional stakeholder management',
-      badge: 'Professional Working',
+      context: 'English',
+      badge: 'Multilingual',
     },
     {
       name: 'Malayalam',
-      context: 'Native language with complete fluency in spoken and written commercial coordination',
-      badge: 'Native / Primary',
+      context: 'Malayalam',
+      badge: 'Multilingual',
     },
     {
       name: 'Tamil',
-      context: 'Fluent conversational coordination across multi-regional Indian and expatriate teams in the GCC',
-      badge: 'Conversational Fluency',
+      context: 'Tamil',
+      badge: 'Multilingual',
     },
   ],
 
-  // Oman Readiness details
+  // Additional Information & Oman Readiness strictly from New CV
+  additionalInformation: [
+    'Valid Indian driving license (light vehicle), willing to travel for customer visits and to obtain an Omani license on arrival',
+    'Open to Sales Executive, Digital Marketing and Business Development roles across Oman',
+    'Built and launched a live website using AI-assisted (vibe) coding',
+  ],
+
   omanDetails: {
     availability: 'Available for immediate relocation to Oman',
-    drivingLicense: 'Valid Indian Driving License — Light Vehicle',
-    futureLicense: 'Willing to obtain Omani light and heavy vehicle license upon arrival',
-    openRoles: 'Open to Sales, Marketing, Business Development, or Driving roles across Oman',
-    regionalStrengths: [
-      'Prior on-ground business development experience directly in Muscat, Oman',
-      'Familiarity with Omani business culture, corporate negotiations, and partner relationship building',
-      'Demonstrated field mobility with active driving background for client visits, deliveries, and business trips',
-      'Immediate availability for interview scheduling and fast mobilization without prolonged notice periods',
-    ],
+    drivingLicense: 'Valid Indian driving license (light vehicle)',
+    futureLicense: 'Willing to travel for customer visits and to obtain an Omani license on arrival',
+    openRoles: 'Open to Sales Executive, Digital Marketing and Business Development roles across Oman',
+    liveWebsite: 'Built and launched a live website using AI-assisted (vibe) coding',
   },
 };

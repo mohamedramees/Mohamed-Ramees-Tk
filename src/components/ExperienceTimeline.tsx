@@ -23,7 +23,7 @@ export const ExperienceTimeline: React.FC = () => {
             Professional Experience
           </h2>
           <p className="mt-1 text-sm text-slate-400">
-            11+ years of progressive commercial career history across India and Muscat, Oman.
+            12+ years of progressive career history across India and Muscat, Oman.
           </p>
         </div>
 

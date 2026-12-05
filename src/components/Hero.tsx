@@ -71,9 +71,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCVModal }) => {
               </p>
             </div>
 
-            {/* Short supporting text as requested in PRD */}
+            {/* Short supporting text from CV */}
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl font-normal">
-              11+ years of experience across sales, business development, retail, automotive and technology.
+              {candidateData.heroDescription}
             </p>
 
             {/* Primary Action Buttons */}
@@ -116,6 +116,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCVModal }) => {
                 <span>{candidateData.email}</span>
               </a>
               <span className="text-white/20 hidden sm:inline">•</span>
+              <a
+                href={candidateData.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#25D366] transition-colors"
+              >
+                <span>LinkedIn</span>
+              </a>
+              <span className="text-white/20 hidden sm:inline">•</span>
               <span className="text-slate-300">Valid Indian Driving License</span>
             </div>
 
@@ -146,7 +155,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCVModal }) => {
                         {candidateData.name}
                       </h2>
                       <p className="text-[11px] text-slate-300">
-                        Oman / GCC & India
+                        Available for immediate relocation to Oman
                       </p>
                     </div>
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#25D366]/20 text-[#25D366] text-[11px] font-semibold">

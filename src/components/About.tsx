@@ -5,18 +5,18 @@ import { candidateData } from '../data/portfolioData';
 export const About: React.FC = () => {
   const snapshotCards = [
     {
-      metric: '11+ Years',
-      label: 'Professional Experience',
+      metric: '12+ Years',
+      label: 'Sales, Business Development & Retail Operations',
       icon: Briefcase,
     },
     {
-      metric: 'Sales',
-      label: 'Customer & Field Sales',
+      metric: 'Sales & BD',
+      label: 'Retail, EdTech Sales & Customer Visits',
       icon: Users,
     },
     {
-      metric: 'Business Development',
-      label: 'Partnerships & Growth',
+      metric: 'Tech & AI',
+      label: 'Flutter, Dart, Python, C & AI Tools',
       icon: TrendingUp,
     },
     {
@@ -34,7 +34,7 @@ export const About: React.FC = () => {
         <div className="text-left mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111b21] border border-white/[0.08] text-[#25D366] text-xs font-semibold mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
-            <span>Profile Overview</span>
+            <span>Professional Summary</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
             Professional Snapshot
@@ -42,10 +42,7 @@ export const About: React.FC = () => {
           
           <div className="mt-3 space-y-2 text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
             <p>
-              Experienced, versatile commercial professional with <strong className="text-white font-semibold">11+ years of experience</strong> across sales, business development, retail, automotive and technology.
-            </p>
-            <p>
-              Demonstrated track record from corporate automotive relationship management at Maruti Suzuki to international GCC market expansion as Business Development Head in Muscat, Oman.
+              {candidateData.summary}
             </p>
           </div>
         </div>
@@ -80,11 +77,11 @@ export const About: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <Layers className="w-4 h-4 text-[#25D366]" />
             <span className="text-xs sm:text-sm font-bold text-white">
-              Automotive • Retail • Technology
+              {candidateData.sectorTags}
             </span>
           </div>
           <span className="text-xs text-slate-400">
-            Open to Sales, BD & Commercial Roles in Oman
+            {candidateData.omanDetails.openRoles}
           </span>
         </div>
 

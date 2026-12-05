@@ -18,7 +18,7 @@ export const Footer: React.FC = () => {
             {candidateData.title}
           </p>
           <p className="text-[11px] text-[#25D366] font-medium mt-1">
-            Oman / GCC & India
+            {candidateData.locationBadge}
           </p>
         </div>
 
